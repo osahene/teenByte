@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+/* ---------- Global reset & scroll behaviour ---------- */
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+@theme {
+  /* Custom Fonts */
+  --font-syne: "Syne", sans-serif;
+  --font-dm: "DM Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Custom Colors */
+  --color-ink: #0a0a0f;
+  --color-slate: #12121a;
+  --color-volt: #c8f135;
+  --color-ember: #ff5733;
+  --color-sky: #38bdf8;
+  --color-mist: #e8edf5;
+
+  /* Custom Animations & Keyframes */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+body {
+  background: #0A0A0F;
+  color: #E8EDF5;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8F135;
+  border-radius: 2px;
+}
+
+/* Grain overlay (fixed, covers whole screen) */
+.grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+}
+
+/* Custom glow utilities (used in the template) */
+.glow-volt { box-shadow: 0 0 40px rgba(200,241,53,0.3); }
+.glow-ember { box-shadow: 0 0 40px rgba(255,87,51,0.3); }
+.glow-sky { box-shadow: 0 0 40px rgba(56,189,248,0.3); }
+
+.text-gradient {
+  background: linear-gradient(135deg, #C8F135 0%, #38BDF8 50%, #FF5733 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-glow {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.card-glow:hover {
+  border-color: rgba(200,241,53,0.3);
+  box-shadow: 0 0 60px rgba(200,241,53,0.1), inset 0 0 60px rgba(200,241,53,0.03);
+  transform: translateY(-6px);
+}
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #C8F135;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.hero-bg {
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(200,241,53,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 40% at 80% 80%, rgba(56,189,248,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse 30% 30% at 20% 60%, rgba(255,87,51,0.06) 0%, transparent 60%);
+}
+
+.btn-volt {
+  background: #C8F135;
+  color: #0A0A0F;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-volt::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+.btn-volt:hover::before {
+  left: 100%;
+}
+.btn-volt:hover {
+  box-shadow: 0 0 30px rgba(200,241,53,0.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(200,241,53,0.5);
+  color: #C8F135;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  background: rgba(200,241,53,0.1);
+  border-color: #C8F135;
+  box-shadow: 0 0 20px rgba(200,241,53,0.2);
+}
+
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #C8F135;
+  text-transform: uppercase;
+}
+
+.project-card {
+  background: linear-gradient(135deg, #12121A 0%, #0F0F18 100%);
+}
+.project-card:hover .project-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.line-accent {
+  width: 60px;
+  height: 3px;
+  background: #C8F135;
+}
+
+.service-icon {
+  transition: all 0.3s ease;
+}
+.service-card:hover .service-icon {
+  transform: scale(1.15);
+  color: #C8F135;
+}
+
+[v-cloak] {
+  display: none;
+}
+
+.marquee-wrap {
+  display: flex;
+  overflow: hidden;
+  gap: 0;
+}
+.marquee-track {
+  display: flex;
+  animation: marquee 35s linear infinite;
+  white-space: nowrap;
+  gap: 3rem;
+}
+
+/* Responsive hero title */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: clamp(2.5rem, 10vw, 5rem) !important;
+  }
+}
+
+/* ========== LIGHT THEME OVERRIDES ========== */
+.light-theme {
+  --bg-body: #f8fafc;
+  --text-body: #0f172a;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --subtle-bg: #f1f5f9;
+}
+
+.light-theme body {
+  background: var(--bg-body);
+  color: var(--text-body);
+}
+
+/* Backgrounds */
+.light-theme .bg-ink { background: #f8fafc; }
+.light-theme .bg-slate { background: #ffffff; }
+.light-theme .bg-ink\/95 { background: rgba(255,255,255,0.95); }
+.light-theme .bg-slate\/30 { background: #eef2ff; }
+.light-theme .bg-slate\/40 { background: #e2e8f0; }
+.light-theme .bg-slate\/60 { background: #e2e8f0; }
+.light-theme .bg-ink\/50 { background: #e2e8f0; }
+.light-theme .bg-ink\/30 { background: #cbd5e1; }
+.light-theme .bg-volt\/10 { background: rgba(200,241,53,0.2); }
+.light-theme .bg-sky\/10 { background: rgba(56,189,248,0.1); }
+.light-theme .bg-ember\/10 { background: rgba(255,87,51,0.1); }
+.light-theme .bg-volt\/15 { background: rgba(200,241,53,0.2); }
+.light-theme .bg-sky\/15 { background: rgba(56,189,248,0.15); }
+.light-theme .bg-ember\/15 { background: rgba(255,87,51,0.15); }
+
+/* Text colours */
+.light-theme .text-mist { color: #0f172a; }
+.light-theme .text-mist\/70 { color: #334155; }
+.light-theme .text-mist\/60 { color: #475569; }
+.light-theme .text-mist\/50 { color: #64748b; }
+.light-theme .text-mist\/40 { color: #94a3b8; }
+.light-theme .text-mist\/80 { color: #1e293b; }
+.light-theme .text-mist\/20 { color: #cbd5e1; }
+
+/* Borders */
+.light-theme .border-white\/5 { border-color: #e2e8f0; }
+.light-theme .border-white\/6 { border-color: #e2e8f0; }
+.light-theme .border-volt\/20 { border-color: #d9f99d; }
+.light-theme .border-sky\/20 { border-color: #bae6fd; }
+.light-theme .border-ember\/20 { border-color: #fed7aa; }
+.light-theme .border-volt\/30 { border-color: #bef264; }
+
+/* Cards & hover */
+.light-theme .card-glow {
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+.light-theme .card-glow:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08);
+}
+.light-theme .project-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+.light-theme .hero-bg {
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(200,241,53,0.2) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 40% at 80% 80%, rgba(56,189,248,0.1) 0%, transparent 60%),
+              radial-gradient(ellipse 30% 30% at 20% 60%, rgba(255,87,51,0.05) 0%, transparent 60%);
+}
+.light-theme .dot-grid {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.05) 1px, transparent 1px);
+}
+.light-theme .grain {
+  opacity: 0.15;
+}
+.light-theme .btn-outline {
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+.light-theme .btn-outline:hover {
+  background: rgba(200,241,53,0.2);
+  border-color: #C8F135;
+}
+.light-theme .section-label {
+  color: #C8F135;
+}
+.light-theme .line-accent {
+  background: #C8F135;
+}
+.light-theme ::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+.light-theme ::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+}
